@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: fct_customer_clv_inputs
+    description: >
+      One row per calibration/holdout split and customer: the inputs a lifetime value model may use
+      (calibration period only) and the outcomes it is scored on (holdout period).
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [split_name, customer_id]
+    columns:
+      - name: split_name
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clv_splits')
+                field: split_name
+      - name: frequency
+        data_tests: [not_null]
+      - name: holdout_purchase_days
+        data_tests: [not_null]
+  - name: fct_cohort_retention
+    description: Monthly acquisition cohorts with retention and net value by months since first purchase.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [cohort_month, months_since_first]
+  - name: fct_monthly_revenue
+    description: Net product revenue by month (product sales plus returns).
+    columns:
+      - name: month
+        data_tests: [unique, not_null]

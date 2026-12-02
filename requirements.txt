@@ -1,4 +1,8 @@
 pandas>=2.1
 numpy>=1.26
+scipy>=1.11
 matplotlib>=3.8
+duckdb>=1.1
+dbt-core>=1.10,<2
+dbt-duckdb>=1.9
 pytest>=8

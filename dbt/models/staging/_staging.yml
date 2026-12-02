@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: stg_retail__lines
+    description: Raw Online Retail lines (UCI, Dec 2010 - Dec 2011), typed. One row per file line.
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+      - name: invoiced_at
+        description: Parsed from m/d/yyyy h:mm. A null here means the format changed upstream.
+        data_tests: [not_null]
+      - name: invoice_no
+        data_tests: [not_null]

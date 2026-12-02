@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+# dbt build products
+data/retail.duckdb
+data/retail.duckdb.wal
+dbt/target/
+dbt/logs/
+logs/
+# per-customer predictions are rebuilt by run_clv.py
+outputs/clv_predictions.csv

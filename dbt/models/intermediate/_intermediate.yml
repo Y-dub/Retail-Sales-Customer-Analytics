@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: int_lines_classified
+    description: Every raw line with exactly one line_type (rules in analysis/cleaning.py, same order).
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+      - name: line_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [product_sale, product_return, non_product, duplicate, stock_adjustment,
+                         invalid_price, order_error, price_error]
+  - name: int_customer_purchase_days
+    description: One row per identified customer per day with product sales or returns.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [customer_id, activity_date]
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: returns_value
+        description: Zero or negative.

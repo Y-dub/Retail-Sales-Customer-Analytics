@@ -1,0 +1,20 @@
+version: 2
+seeds:
+  - name: non_product_codes
+    description: >
+      Stock codes that are not products (postage, fees, adjustments). Same list as
+      NON_PRODUCT_CODES in analysis/cleaning.py; gift vouchers (codes starting gift_) are handled in SQL.
+    config:
+      column_types: {stock_code: varchar, category: varchar}
+    columns:
+      - name: stock_code
+        data_tests: [unique, not_null]
+  - name: clv_splits
+    description: >
+      Calibration / holdout splits used to test the lifetime value models. Each customer table is built
+      once per split: the model sees only the calibration period and is scored on the holdout.
+    config:
+      column_types: {split_name: varchar, calibration_end: date, holdout_end: date}
+    columns:
+      - name: split_name
+        data_tests: [unique, not_null]

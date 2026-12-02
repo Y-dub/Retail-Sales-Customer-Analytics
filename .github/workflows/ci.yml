@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: dbt build (models and data tests)
+        run: dbt build --project-dir dbt --profiles-dir dbt
+      - name: Fit and evaluate the lifetime value models
+        run: python run_clv.py --no-charts
+      - name: Tests (cleaning rules, CLV models, dbt vs Python)
+        run: pytest -q

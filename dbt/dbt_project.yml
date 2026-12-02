@@ -1,0 +1,31 @@
+name: retail
+version: "1.0.0"
+config-version: 2
+profile: retail
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+flags:
+  send_anonymous_usage_stats: false
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Raw file, relative to the repo root (dbt is run from there: see README).
+  raw_path: "data/online_retail.csv"
+  # Same thresholds as analysis/cleaning.py
+  price_outlier_multiple: 50
+  order_error_min_value: 10000
+  order_error_window_hours: 24
+
+models:
+  retail:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
